@@ -155,3 +155,7 @@ Jack OS 的 8 個類別高度相互依賴（例如 `Output` 需要 `Array` 與 `
 - **單工執行環境**：不支援多執行緒（Multi-threading）、多行程排程（Multi-processing）與記憶體保護。
 - **無周邊與網路堆疊**：缺乏檔案系統（File system）、視窗管理（Shell / Windowing）、安全性控管與網路通訊協定。
 - **純軟體算術與繪圖**：現代電腦將乘除法交由硬體 ALU、複雜圖形交由 GPU 加速處理；Hack 平台沒有獨立的 GPU 或硬體乘除法單元，所有運算皆由 CPU 執行 Jack OS 程式碼完成，展現了軟硬體介面分工的本質。
+
+---
+
+> 本文件由 **opencode（AI 程式助理）** 協助製作。
