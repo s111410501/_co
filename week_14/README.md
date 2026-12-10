@@ -8,7 +8,7 @@
 | 授課教師 | [陳鍾誠](https://www.nqu.edu.tw/educsie/index.php?act=blog&code=list&ids=4) |
 | 學生／學號 | 李丞晏（01） |
 | 課程儲存庫 | <https://github.com/s111410501/_co> |
-| 線上工具 Demo | [VM Translator 單檔網頁版](https://www.google.com/search?q=https://s111410501.github.io/_co/week_11/) |
+
 | 核心教材與工具 | Nand2Tetris（*The Elements of Computing Systems*）、veryl2chip EDA |
 
 ---
