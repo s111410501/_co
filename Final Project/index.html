@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS-1151 // 演算法 × 計算機結構 — 李丞晏 期末成果展示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Krona+One&family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-home is-booting">
+  <!-- Cinematic Studio Boot Curtain -->
+  <div id="boot-curtain" class="boot-curtain" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-monogram">
+        <span class="boot-ring"></span>
+        <span class="boot-core">115</span>
+      </div>
+      <div class="boot-line">CS-1151 // NQU CSIE COMPUTING ARCHIVE</div>
+      <div class="boot-progress-row">
+        <span id="boot-status">BOOTING MODULES [ALG + CO]</span>
+        <span id="boot-pct">00%</span>
+      </div>
+      <div class="boot-bar"><div id="boot-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom Morphing Difference Cursor (Desktop) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span id="cursor-label" class="cursor-label"></span>
+  </div>
+
+  <!-- Background Logic Particle Canvas (Home Hero) -->
+  <canvas id="logic-canvas" class="logic-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Minimal Gaze-Style Floating Header -->
+  <header class="studio-header" id="studio-header">
+    <div class="header-left">
+      <button id="btn-home-brand" class="studio-logo cursor-target" data-cursor="home" title="返回首頁課程選擇 (ESC)">
+        <span class="logo-mask"></span>
+        <svg class="logo-mark" viewBox="0 0 42 42" width="34" height="34" aria-hidden="true">
+          <circle cx="21" cy="21" r="18" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.6" />
+          <circle cx="21" cy="21" r="11" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="21" cy="21" r="3.5" fill="#F8E600" />
+          <line x1="21" y1="2" x2="21" y2="8" stroke="currentColor" stroke-width="1.2" />
+          <line x1="21" y1="34" x2="21" y2="40" stroke="currentColor" stroke-width="1.2" />
+          <line x1="2" y1="21" x2="8" y2="21" stroke="currentColor" stroke-width="1.2" />
+          <line x1="34" y1="21" x2="40" y2="21" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        <span class="logo-text">
+          <strong>CS-1151</strong>
+          <small>ALG × CO</small>
+        </span>
+      </button>
+    </div>
+
+    <!-- Center Search Bay (visible inside course view) -->
+    <div id="search-wrap" class="search-bay hidden">
+      <span class="search-prompt">FIND&gt;</span>
+      <input id="global-search" type="search" placeholder="搜尋週次、演算法、HDL 晶片、關鍵字... (/)" autocomplete="off" />
+      <button id="search-clear" class="search-clear hidden" aria-label="清除搜尋">×</button>
+      <div id="search-results" class="search-dropdown hidden"></div>
+    </div>
+
+    <!-- Right Minimal Hand-Drawn SVG Loop Navigation -->
+    <nav class="studio-nav" aria-label="主導覽">
+      <button class="nav-link cursor-target" data-nav-action="home" data-cursor="go">
+        <span class="nav-mask"></span>
+        <span class="nav-txt">select</span>
+        <svg class="nav-oval" viewBox="0 0 120 48" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M18,24 C18,8 48,4 66,6 C98,9 114,16 112,27 C110,39 82,44 54,43 C24,42 8,34 12,21 C15,12 36,7 58,7" fill="none" stroke="#F8E600" stroke-width="1.5" />
+        </svg>
+      </button>
+
+      <button class="nav-link cursor-target" data-switch-course="alg" data-cursor="01">
+        <span class="nav-mask"></span>
+        <span class="nav-txt">algorithms</span>
+        <svg class="nav-oval" viewBox="0 0 120 48" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M18,24 C18,8 48,4 66,6 C98,9 114,16 112,27 C110,39 82,44 54,43 C24,42 8,34 12,21 C15,12 36,7 58,7" fill="none" stroke="#F8E600" stroke-width="1.5" />
+        </svg>
+      </button>
+
+      <button class="nav-link cursor-target" data-switch-course="co" data-cursor="02">
+        <span class="nav-mask"></span>
+        <span class="nav-txt">architecture</span>
+        <svg class="nav-oval" viewBox="0 0 120 48" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M18,24 C18,8 48,4 66,6 C98,9 114,16 112,27 C110,39 82,44 54,43 C24,42 8,34 12,21 C15,12 36,7 58,7" fill="none" stroke="#F8E600" stroke-width="1.5" />
+        </svg>
+      </button>
+
+      <button id="btn-calc-toggle" class="nav-pill cursor-target" data-cursor="calc" title="16-bit 程式設計師計算機 (HEX/DEC/BIN)">
+        <span class="pill-dot"></span>
+        <span class="pill-label">16-bit calc</span>
+      </button>
+
+      <button id="btn-present-mode" class="nav-pill nav-pill-accent cursor-target hidden" data-cursor="play" title="簡報聚焦模式 (快捷鍵 F)">
+        <span class="pill-label">簡報模式</span>
+      </button>
+
+      <button id="btn-audio-toggle" class="nav-icon-btn cursor-target" data-cursor="sfx" title="機械按鍵音效" aria-pressed="false">
+        <span id="audio-label">SFX</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: GAZE-INSPIRED EDITORIAL LANDING & COURSE SELECTOR
+       ========================================================= -->
+  <main id="view-home" class="view-home">
+    <!-- SECTION 1: FULL-VIEWPORT HERO WITH 3D WIREFRAME COMPUTING SPHERE -->
+    <section class="hero-stage">
+      <div class="wire-sphere-wrap" aria-hidden="true">
+        <div class="wire-sphere">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring r4"></div>
+          <div class="ring r5"></div>
+          <div class="ring r6"></div>
+          <div class="ring r-eq"></div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-micro-bar">
+          <span>NQU CSIE // 115 學年上學期 期末專案</span>
+          <span class="micro-sep">·</span>
+          <span>指導教師：陳鍾誠 教授</span>
+          <span class="micro-sep">·</span>
+          <span>學生：<strong>李丞晏 (111410501)</strong></span>
+        </div>
+
+        <h1 class="hero-display">
+          <span class="display-sans">we compute in the</span>
+          <span class="display-serif-wrap">
+            <em id="hero-cycle-word" class="display-serif">detail</em>
+          </span>
+        </h1>
+
+        <p class="hero-zh-lead">
+          從單一 Nand 邏輯閘到作業系統，從查表法到 Lean 4 形式化證明。<br />
+          完整收錄這學期兩門核心課程，請選擇你要進入展示的課程模組。
+        </p>
+
+        <div class="hero-cta-row">
+          <button class="hero-enter-pill cursor-target" data-enter-course="alg" data-cursor="01">
+            <span class="hc-num">01</span>
+            <span class="hc-name">演算法 <em>Algorithms</em></span>
+            <span class="hc-arrow">→</span>
+          </button>
+          <button class="hero-enter-pill hero-enter-pill-alt cursor-target" data-enter-course="co" data-cursor="02">
+            <span class="hc-num">02</span>
+            <span class="hc-name">計算機結構 <em>Computer Org</em></span>
+            <span class="hc-arrow">→</span>
+          </button>
+        </div>
+
+        <a href="#course-selector" class="hero-scroll-cue cursor-target" data-cursor="scroll">
+          <span>SCROLL TO SELECT MODULE</span>
+          <span class="scroll-stem"><i></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DUAL COURSE SELECTOR STAGE (THE CORE ENTRY CHOICE) -->
+    <section id="course-selector" class="studio-section selector-section reveal">
+      <div class="section-head-editorial">
+        <div class="eyebrow">00 // SELECT YOUR COMPUTING MODULE — KEY [1] OR [2]</div>
+        <h2 class="editorial-h2">
+          choose your <em class="serif-accent">course</em>
+        </h2>
+        <p class="editorial-sub">點擊任一課程模組即可完整瀏覽本學期全部每週作業、老師原題、完整程式碼、手寫推導與現場互動實驗室。</p>
+      </div>
+
+      <div class="dual-course-grid">
+        <!-- MODULE 01: ALGORITHMS -->
+        <article class="course-portal portal-alg cursor-target tilt-card" id="card-alg" data-cursor="enter" tabindex="0" role="button" aria-label="進入演算法課程展示">
+          <div class="portal-top-meta">
+            <span class="portal-index">MODULE 01 // _alg</span>
+            <span class="portal-status"><i class="led-dot led-cyan"></i>14 / 14 WEEKS READY</span>
+          </div>
+
+          <div class="portal-visual">
+            <!-- Procedural Hardware/Algorithm Wireframe Graphic -->
+            <svg class="portal-wire-svg" viewBox="0 0 520 240" aria-hidden="true">
+              <defs>
+                <pattern id="gridAlg" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="520" height="240" fill="url(#gridAlg)" />
+              <!-- Complexity curves + graph nodes -->
+              <path d="M 32 200 Q 150 190 250 130 T 480 28" fill="none" stroke="#F8E600" stroke-width="1.5" stroke-dasharray="4 4" />
+              <path d="M 32 200 L 480 120" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="1.3" />
+              <path d="M 32 200 Q 180 185 480 172" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" />
+              <circle cx="110" cy="76" r="24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+              <circle cx="260" cy="126" r="34" fill="none" stroke="#F8E600" stroke-width="1.2" />
+              <circle cx="400" cy="64" r="22" fill="none" stroke="rgba(56,189,248,0.8)" stroke-width="1.2" />
+              <line x1="132" y1="86" x2="228" y2="116" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+              <line x1="292" y1="112" x2="380" y2="74" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+              <text x="260" y="134" text-anchor="middle" fill="#F8E600" font-family="Playfair Display, serif" font-style="italic" font-size="28">λ</text>
+              <text x="36" y="34" fill="rgba(255,255,255,0.55)" font-family="JetBrains Mono, monospace" font-size="11">O(1) &lt; O(log n) &lt; O(n) &lt; O(2ⁿ)</text>
+              <text x="36" y="224" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">PY[26] + LEAN4[5] + DOCS[14] + LABS[4]</text>
+            </svg>
+            <div class="portal-hover-orb"><span>enter</span></div>
+          </div>
+
+          <div class="portal-body">
+            <div class="portal-heading-row">
+              <div>
+                <h3 class="portal-zh">演算法</h3>
+                <div class="portal-en">algorithms &amp; formal proof</div>
+              </div>
+              <span class="portal-big-num">01</span>
+            </div>
+
+            <p class="portal-desc">
+              從查表法與複雜度手寫推導，一路深入 SAT、迭代法、河內塔與函數式編程、λ-演算解譯器、動態規劃 LCS、TSP 五種最佳化、五大搜尋問題、蒙地卡羅百維積分、計算理論到 Lean 4 形式化數學證明。
+            </p>
+
+            <div class="portal-lcd-strip">
+              <div><strong id="stat-alg-units">14</strong><span>週次單元</span></div>
+              <div><strong id="stat-alg-files">31</strong><span>原始碼檔</span></div>
+              <div><strong id="stat-alg-docs">14</strong><span>完整文件</span></div>
+              <div><strong id="stat-alg-labs">4</strong><span>互動實驗</span></div>
+            </div>
+
+            <div class="portal-footer-bar">
+              <span class="portal-topics">W01 查表 · W06 λ-Calculus · W08 TSP · W09 搜尋 · W13-14 Lean 4</span>
+              <span class="portal-go">進入課程 →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 02: COMPUTER ORGANIZATION -->
+        <article class="course-portal portal-co cursor-target tilt-card" id="card-co" data-cursor="enter" tabindex="0" role="button" aria-label="進入計算機結構課程展示">
+          <div class="portal-top-meta">
+            <span class="portal-index">MODULE 02 // _co</span>
+            <span class="portal-status"><i class="led-dot led-emerald"></i>CH 01–12 COMPLETE</span>
+          </div>
+
+          <div class="portal-visual">
+            <!-- Procedural Hardware Architecture Wireframe Graphic -->
+            <svg class="portal-wire-svg" viewBox="0 0 520 240" aria-hidden="true">
+              <defs>
+                <pattern id="gridCo" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="520" height="240" fill="url(#gridCo)" />
+              <!-- 5-layer Nand2Tetris stack & CPU bus wireframe -->
+              <rect x="44" y="42" width="180" height="24" rx="2" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <rect x="44" y="74" width="180" height="24" rx="2" fill="none" stroke="rgba(52,211,153,0.75)" stroke-width="1.2" />
+              <rect x="44" y="106" width="180" height="24" rx="2" fill="none" stroke="#F8E600" stroke-width="1.4" />
+              <rect x="44" y="138" width="180" height="24" rx="2" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <rect x="44" y="170" width="180" height="24" rx="2" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+              <text x="54" y="58" fill="#fff" font-family="JetBrains Mono, monospace" font-size="10">L5 · JACK OS &amp; COMPILER</text>
+              <text x="54" y="90" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">L4 · VM TRANSLATOR (LIVE)</text>
+              <text x="54" y="122" fill="#F8E600" font-family="JetBrains Mono, monospace" font-size="10">L3 · HACK CPU + ASM</text>
+              <text x="54" y="154" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">L2 · RAM16K + PC (DFF)</text>
+              <text x="54" y="186" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">L1 · NAND GATES + ALU</text>
+              <!-- CPU Chip Schematic right side -->
+              <rect x="292" y="56" width="176" height="124" rx="4" fill="none" stroke="#F8E600" stroke-width="1.2" />
+              <rect x="314" y="78" width="132" height="80" rx="2" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="224" y1="118" x2="292" y2="118" stroke="#F8E600" stroke-width="1.2" />
+              <text x="380" y="116" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">HACK-16</text>
+              <text x="380" y="136" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">ALU · A · D · PC</text>
+              <text x="36" y="224" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">HDL[31] + ASM[2] + PY[3] + JACK[8] + VM WEB APP</text>
+            </svg>
+            <div class="portal-hover-orb"><span>enter</span></div>
+          </div>
+
+          <div class="portal-body">
+            <div class="portal-heading-row">
+              <div>
+                <h3 class="portal-zh">計算機結構</h3>
+                <div class="portal-en">nand2tetris · gates to os</div>
+              </div>
+              <span class="portal-big-num">02</span>
+            </div>
+
+            <p class="portal-desc">
+              完整打通現代計算機五層架構：從單一 Nand 邏輯閘建構 16-bit ALU、RAM16K、Hack CPU 與手繪電路圖、IC EDA 工具實測，進階至兩階段組譯器、單檔網頁版 VM 翻譯器、Jack 編譯器與作業系統全棧貫通。
+            </p>
+
+            <div class="portal-lcd-strip">
+              <div><strong id="stat-co-units">12</strong><span>週次章節</span></div>
+              <div><strong id="stat-co-files">45</strong><span>完整程式</span></div>
+              <div><strong id="stat-co-imgs">5</strong><span>手寫電路</span></div>
+              <div><strong id="stat-co-labs">3</strong><span>互動實驗</span></div>
+            </div>
+
+            <div class="portal-footer-bar">
+              <span class="portal-topics">Ch1-2 ALU · Ch5 CPU · W08 EDA · W11 VM網頁版 · Ch12 OS</span>
+              <span class="portal-go">進入課程 →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GAZE-SIGNATURE 4 WIREFRAME COMPUTING PILLARS + SPEECH BUBBLE TOOLTIPS -->
+    <section class="studio-section pillars-section reveal">
+      <div class="pillars-head">
+        <div class="pillars-title-col">
+          <h2 class="editorial-h2">
+            we build <em id="pillar-cycle-word" class="serif-accent">Systems</em>
+          </h2>
+          <p class="editorial-sub">
+            這份期末成果不只是檔案清單——而是把一整個學期從「數學理論」到「硬體電路」的學習脈絡，用最直觀、適合上台簡報的結構完整呈現。
+          </p>
+        </div>
+        <div class="gaze-eyes-badge" aria-hidden="true">
+          <div class="eyes-row">
+            <span class="eye-orb"><i></i></span>
+            <span class="eye-orb"><i></i></span>
+          </div>
+          <div class="eyes-mouth"></div>
+          <div class="eyes-label">L I V E &nbsp; D E M O</div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-item cursor-target" data-enter-course="alg" data-cursor="01">
+          <div class="pillar-bubble">查表法、SAT、動態規劃、TSP 五法、DFS/BFS/A*、百維蒙地卡羅</div>
+          <svg class="pillar-wire" viewBox="0 0 110 110" aria-hidden="true">
+            <circle cx="55" cy="55" r="42" fill="none" stroke="#fff" stroke-width="1" />
+            <ellipse cx="55" cy="55" rx="42" ry="18" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
+            <ellipse cx="55" cy="55" rx="18" ry="42" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
+            <circle cx="44" cy="48" r="2.5" fill="#F8E600" />
+            <circle cx="66" cy="48" r="2.5" fill="#F8E600" />
+          </svg>
+          <h4>演算法核心</h4>
+          <span>ALGORITHMS · W01–W11</span>
+        </div>
+
+        <div class="pillar-item cursor-target" data-jump-direct="alg:alg-w14" data-cursor="lean">
+          <div class="pillar-bubble">圖靈機、停機問題、Curry-Howard 同構、Lean 4 重寫 λ-演算</div>
+          <svg class="pillar-wire" viewBox="0 0 110 110" aria-hidden="true">
+            <polygon points="55,14 95,55 55,96 15,55" fill="none" stroke="#fff" stroke-width="1" />
+            <circle cx="55" cy="55" r="26" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1" />
+            <text x="55" y="62" text-anchor="middle" fill="#F8E600" font-family="Playfair Display, serif" font-style="italic" font-size="24">λ</text>
+          </svg>
+          <h4>理論與形式證明</h4>
+          <span>THEORY &amp; LEAN 4 · W12–W14</span>
+        </div>
+
+        <div class="pillar-item cursor-target" data-jump-direct="co:co-w03" data-cursor="hdl">
+          <div class="pillar-bubble">31 顆 HDL 晶片、16-bit ALU 模擬器、RAM16K、Hack CPU 手繪電路</div>
+          <svg class="pillar-wire" viewBox="0 0 110 110" aria-hidden="true">
+            <rect x="24" y="24" width="62" height="62" fill="none" stroke="#fff" stroke-width="1" />
+            <rect x="38" y="38" width="34" height="34" fill="none" stroke="#F8E600" stroke-width="1" />
+            <line x1="10" y1="40" x2="24" y2="40" stroke="#fff" stroke-width="1" />
+            <line x1="10" y1="70" x2="24" y2="70" stroke="#fff" stroke-width="1" />
+            <line x1="86" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="1" />
+            <line x1="86" y1="70" x2="100" y2="70" stroke="#fff" stroke-width="1" />
+          </svg>
+          <h4>硬體與邏輯閘</h4>
+          <span>NAND TO CPU · CH 01–05</span>
+        </div>
+
+        <div class="pillar-item cursor-target" data-jump-direct="co:co-w11" data-cursor="vm">
+          <div class="pillar-bubble">Two-Pass 組譯器、即時互動 VM 網頁版、Jack 編譯器、Jack OS 剖析</div>
+          <svg class="pillar-wire" viewBox="0 0 110 110" aria-hidden="true">
+            <line x1="20" y1="30" x2="90" y2="30" stroke="#fff" stroke-width="1" />
+            <line x1="20" y1="47" x2="90" y2="47" stroke="#F8E600" stroke-width="1.2" />
+            <line x1="20" y1="64" x2="90" y2="64" stroke="#fff" stroke-width="1" />
+            <line x1="20" y1="81" x2="90" y2="81" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
+            <circle cx="76" cy="47" r="5" fill="#F8E600" />
+          </svg>
+          <h4>編譯器與系統軟體</h4>
+          <span>ASM · VM · COMPILER · OS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: GAZE-SIGNATURE 3-TRACK COUNTER-SCROLLING KINETIC MARQUEE + YELLOW DOT CASCADE -->
+    <section class="marquee-stage" id="marquee-stage" aria-hidden="true">
+      <div class="marquee-track track-outline" data-dir="1">
+        <span>algorithms · complexity · dynamic programming · tsp · a-star · monte carlo · lean 4 ·&nbsp;</span>
+        <span>algorithms · complexity · dynamic programming · tsp · a-star · monte carlo · lean 4 ·&nbsp;</span>
+      </div>
+      <div class="marquee-track track-serif" data-dir="-1">
+        <span>from nand logic gates to formal mathematical proof · computer organization × algorithms ·&nbsp;</span>
+        <span>from nand logic gates to formal mathematical proof · computer organization × algorithms ·&nbsp;</span>
+      </div>
+      <div class="marquee-track track-outline" data-dir="1">
+        <span>nand2tetris · 16-bit alu · ram16k · hack cpu · ic eda · assembler · vm translator · jack os ·&nbsp;</span>
+        <span>nand2tetris · 16-bit alu · ram16k · hack cpu · ic eda · assembler · vm translator · jack os ·&nbsp;</span>
+      </div>
+      <div class="dot-cascade">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ORBITAL RING MANIFESTO (GAZE "盯睛" REIMAGINED AS "雙核") -->
+    <section class="studio-section manifesto-section reveal">
+      <div class="manifesto-grid">
+        <div class="orbital-emblem-wrap">
+          <svg class="orbital-ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+            <defs>
+              <path id="orbitCircle" d="M 130, 130 m -98, 0 a 98,98 0 1,1 196,0 a 98,98 0 1,1 -196,0" />
+            </defs>
+            <circle cx="130" cy="130" r="118" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+            <circle cx="130" cy="130" r="78" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 5" />
+            <text fill="#ffffff" font-family="Krona One, Montserrat, sans-serif" font-size="10.5" letter-spacing="4.8">
+              <textPath href="#orbitCircle">WELL-COMPUTED · NQU CSIE 115-1 · ALG × CO ·</textPath>
+            </text>
+          </svg>
+          <div class="orbital-center-zh">雙核</div>
+        </div>
+
+        <div class="manifesto-copy">
+          <div class="eyebrow">SEMESTER MANIFESTO // 學期貫通視角</div>
+          <h2 class="editorial-h2">
+            one semester, two <em class="serif-accent">worlds</em>
+          </h2>
+          <p class="manifesto-text">
+            <strong>演算法</strong>教會我們思考「問題的本質、複雜度的極限與數學證明的嚴謹」；<strong>計算機結構</strong>則帶我們親手從一顆 Nand 邏輯閘蓋出 CPU、編譯器與作業系統。這兩條主線交會在一起，正是現代計算機科學最迷人的全貌。
+          </p>
+          <div class="manifesto-shortcuts">
+            <span><kbd>1</kbd> 進入演算法</span>
+            <span><kbd>2</kbd> 進入計算機結構</span>
+            <span><kbd>←</kbd><kbd>→</kbd> 切換週次</span>
+            <span><kbd>F</kbd> 簡報模式</span>
+            <span><kbd>/</kbd> 全站搜尋</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DRAMATIC CLOSING CTA ("ready to explore?" + CRISP WHITE ORBS) -->
+    <section class="closing-cta reveal">
+      <div class="closing-inner">
+        <div class="closing-prompt">
+          <span class="eyebrow">READY TO PRESENT?</span>
+          <h2 class="closing-h2">ready to <em class="serif-accent">explore?</em></h2>
+        </div>
+        <div class="closing-orbs">
+          <button class="yes-orb cursor-target" data-enter-course="alg" data-cursor="01">
+            <em>alg!</em>
+            <small>演算法 14 週</small>
+          </button>
+          <button class="yes-orb yes-orb-yellow cursor-target" data-enter-course="co" data-cursor="02">
+            <em>co!</em>
+            <small>計算機結構 12 章</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO FOOTER -->
+    <footer class="studio-footer">
+      <div class="footer-left">
+        <div class="footer-brand">CS-1151 // 李丞晏 (111410501)</div>
+        <div class="footer-meta">國立金門大學資訊工程學系 · 115 學年上學期 · 指導教師：陳鍾誠 教授</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/s111410501/_alg" target="_blank" rel="noopener">GitHub / _alg ↗</a>
+        <a href="https://github.com/s111410501/_co" target="_blank" rel="noopener">GitHub / _co ↗</a>
+        <a href="https://github.com/ccc115a/_alg/issues" target="_blank" rel="noopener">演算法每週作業 Issues ↗</a>
+        <a href="https://github.com/ccc115a/_co/issues" target="_blank" rel="noopener">計結每週作業 Issues ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: COURSE STUDIO WORKSTATION (ALG OR CO)
+       ========================================================= -->
+  <div id="view-course" class="view-course hidden">
+    <!-- Left Minimal Hardware Index Rail -->
+    <aside id="course-sidebar" class="course-sidebar" aria-label="課程單元導覽">
+      <div class="sidebar-header">
+        <div class="sidebar-course-badge" id="sidebar-badge">MODULE 01</div>
+        <div class="sidebar-course-name" id="sidebar-name">演算法</div>
+        <div class="sidebar-course-en" id="sidebar-en">algorithms</div>
+      </div>
+      <div class="sidebar-scroll" id="sidebar-list"></div>
+      <div class="sidebar-footer">
+        <a id="sidebar-repo-link" href="#" target="_blank" rel="noopener" class="side-ext-link">學生 Repo ↗</a>
+        <a id="sidebar-issues-link" href="#" target="_blank" rel="noopener" class="side-ext-link">老師 Issues ↗</a>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Viewport -->
+    <main id="course-main" class="course-main">
+      <div id="course-viewport" class="course-viewport"></div>
+    </main>
+  </div>
+
+  <!-- Fixed Bottom-Right Gaze-Signature TOP Scroll Progress Button -->
+  <button id="btn-scroll-top" class="scroll-top-btn cursor-target" data-cursor="top" aria-label="回到頂端">
+    <svg class="top-ring" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+      <circle id="top-ring-progress" cx="32" cy="32" r="29" fill="none" stroke="#F8E600" stroke-width="1.6" stroke-dasharray="182.2" stroke-dashoffset="182.2" />
+    </svg>
+    <span class="top-label">TOP</span>
+    <span class="top-stem"><i></i></span>
+  </button>
+
+  <!-- Floating Presentation Slide Controller -->
+  <div id="present-bar" class="present-bar hidden" role="toolbar" aria-label="簡報控制器">
+    <button id="pres-prev" class="studio-btn">← 上一單元</button>
+    <div class="pres-info">
+      <span id="pres-course-tag" class="pres-tag">演算法</span>
+      <span id="pres-step-text">0 / 14 · 課程總覽</span>
+    </div>
+    <button id="pres-next" class="studio-btn">下一單元 →</button>
+    <button id="pres-exit" class="studio-btn studio-btn-yellow">退出簡報 (ESC)</button>
+  </div>
+
+  <!-- 16-Bit Hardware Programmer Calculator Drawer -->
+  <aside id="calc-drawer" class="calc-drawer hidden" aria-label="16位元程式設計師計算機">
+    <div class="calc-header">
+      <div class="calc-brand">
+        <span class="led-dot led-yellow"></span>
+        <span>HACK-16 // PROGRAMMER CALC</span>
+      </div>
+      <button id="calc-close" class="calc-close-btn" aria-label="關閉計算機">×</button>
+    </div>
+
+    <div class="calc-lcd">
+      <div class="calc-expr" id="calc-expr">16-BIT TWO'S COMPLEMENT</div>
+      <div class="calc-main-val" id="calc-display">0</div>
+      <div class="calc-bases">
+        <div class="base-row"><span class="base-tag">HEX</span><span id="calc-hex">0x0000</span></div>
+        <div class="base-row"><span class="base-tag">DEC</span><span id="calc-dec">0 (S16: 0)</span></div>
+        <div class="base-row"><span class="base-tag">BIN</span><span id="calc-bin">0000 0000 0000 0000</span></div>
+        <div class="base-row"><span class="base-tag">OCT</span><span id="calc-oct">000000</span></div>
+      </div>
+    </div>
+
+    <div class="calc-bits-wrap">
+      <div class="bits-label">16-BIT REGISTER (點擊直接翻轉 0 / 1)</div>
+      <div id="calc-bits" class="calc-bits-grid"></div>
+    </div>
+
+    <div class="calc-keypad" id="calc-keypad">
+      <button class="ckey ckey-fn" data-calc="AC">AC</button>
+      <button class="ckey ckey-fn" data-calc="NOT">~NOT</button>
+      <button class="ckey ckey-fn" data-calc="SHL">&lt;&lt;1</button>
+      <button class="ckey ckey-fn" data-calc="SHR">&gt;&gt;1</button>
+
+      <button class="ckey ckey-op" data-calc="AND">AND</button>
+      <button class="ckey ckey-op" data-calc="OR">OR</button>
+      <button class="ckey ckey-op" data-calc="XOR">XOR</button>
+      <button class="ckey ckey-op" data-calc="/">÷</button>
+
+      <button class="ckey" data-calc="7">7</button>
+      <button class="ckey" data-calc="8">8</button>
+      <button class="ckey" data-calc="9">9</button>
+      <button class="ckey ckey-op" data-calc="*">×</button>
+
+      <button class="ckey" data-calc="4">4</button>
+      <button class="ckey" data-calc="5">5</button>
+      <button class="ckey" data-calc="6">6</button>
+      <button class="ckey ckey-op" data-calc="-">−</button>
+
+      <button class="ckey" data-calc="1">1</button>
+      <button class="ckey" data-calc="2">2</button>
+      <button class="ckey" data-calc="3">3</button>
+      <button class="ckey ckey-op" data-calc="+">+</button>
+
+      <button class="ckey" data-calc="NEG">+/−</button>
+      <button class="ckey" data-calc="0">0</button>
+      <button class="ckey ckey-fn" data-calc="BS">⌫</button>
+      <button class="ckey ckey-eq" data-calc="=">=</button>
+    </div>
+  </aside>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <div class="lightbox-bar">
+      <div id="lightbox-title" class="lightbox-title"></div>
+      <div class="lightbox-actions">
+        <button id="lb-zoom-out" class="studio-btn">− 縮小</button>
+        <button id="lb-zoom-reset" class="studio-btn">100%</button>
+        <button id="lb-zoom-in" class="studio-btn">+ 放大</button>
+        <button id="lb-close" class="studio-btn studio-btn-yellow">關閉 (ESC)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="data/courses.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/labs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
