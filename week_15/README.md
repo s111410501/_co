@@ -6,6 +6,6 @@
 | :---: | :--- | :---: | :---: | :---: |:---: |
 | 10 | nand2tetris 的組譯器 | 是 | || [10](https://github.com/s111410501/_co/tree/main/week_10)|
 | 11 | nand2tetris 的虛擬機| 是 || | [11](https://github.com/s111410501/_co/tree/main/week_11) |
-| 12 |  nand2tetris 的 jack 語言編譯器 | 否 |是|無 | [12](https://github.com/s111410501/_co/tree/main/week_12) |
+| 12 |  nand2tetris 的 jack 語言編譯器 | 否 |是|[請假證明](https://github.com/s111410501/_co/blob/main/week_12/week12%E8%AB%8B%E5%81%87%E8%AD%89%E6%98%8E.png) | [12](https://github.com/s111410501/_co/tree/main/week_12) |
 | 13 |nand2tetris 的 README | 是 || | [13](https://github.com/s111410501/_co/tree/main/week_13)|
 | 14 | 課程總結  | 是 || | [14](https://github.com/s111410501/_co/tree/main/week_14)|
