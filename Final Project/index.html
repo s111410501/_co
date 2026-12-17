@@ -459,8 +459,10 @@
       <div class="footer-links">
         <a href="https://github.com/s111410501/_alg" target="_blank" rel="noopener">GitHub / _alg ↗</a>
         <a href="https://github.com/s111410501/_co" target="_blank" rel="noopener">GitHub / _co ↗</a>
-        <a href="https://github.com/ccc115a/_alg/issues" target="_blank" rel="noopener">演算法每週作業 Issues ↗</a>
-        <a href="https://github.com/ccc115a/_co/issues" target="_blank" rel="noopener">計結每週作業 Issues ↗</a>
+        <a href="https://github.com/s111410501/_alg/tree/main/Final%20Project" target="_blank" rel="noopener">_alg / Final Project ↗</a>
+        <a href="https://github.com/s111410501/_co/tree/main/Final%20Project" target="_blank" rel="noopener">_co / Final Project ↗</a>
+        <a href="https://github.com/ccc115a/_alg/issues" target="_blank" rel="noopener">演算法作業 Issues ↗</a>
+        <a href="https://github.com/ccc115a/_co/issues" target="_blank" rel="noopener">計結作業 Issues ↗</a>
       </div>
     </footer>
   </main>
@@ -512,60 +514,66 @@
 
   <!-- 16-Bit Hardware Programmer Calculator Drawer -->
   <aside id="calc-drawer" class="calc-drawer hidden" aria-label="16位元程式設計師計算機">
-    <div class="calc-header">
+    <div class="calc-header" id="calc-drag-handle" title="按住拖曳移動位置">
       <div class="calc-brand">
+        <span class="calc-grip" aria-hidden="true">⋮⋮</span>
         <span class="led-dot led-yellow"></span>
-        <span>HACK-16 // PROGRAMMER CALC</span>
+        <span>HACK-16 // CALC</span>
       </div>
-      <button id="calc-close" class="calc-close-btn" aria-label="關閉計算機">×</button>
-    </div>
-
-    <div class="calc-lcd">
-      <div class="calc-expr" id="calc-expr">16-BIT TWO'S COMPLEMENT</div>
-      <div class="calc-main-val" id="calc-display">0</div>
-      <div class="calc-bases">
-        <div class="base-row"><span class="base-tag">HEX</span><span id="calc-hex">0x0000</span></div>
-        <div class="base-row"><span class="base-tag">DEC</span><span id="calc-dec">0 (S16: 0)</span></div>
-        <div class="base-row"><span class="base-tag">BIN</span><span id="calc-bin">0000 0000 0000 0000</span></div>
-        <div class="base-row"><span class="base-tag">OCT</span><span id="calc-oct">000000</span></div>
+      <div class="calc-header-actions">
+        <span class="calc-drag-hint">可拖曳 / 捲動</span>
+        <button id="calc-close" class="calc-close-btn" aria-label="關閉計算機">×</button>
       </div>
     </div>
 
-    <div class="calc-bits-wrap">
-      <div class="bits-label">16-BIT REGISTER (點擊直接翻轉 0 / 1)</div>
-      <div id="calc-bits" class="calc-bits-grid"></div>
-    </div>
+    <div class="calc-body">
+      <div class="calc-lcd">
+        <div class="calc-expr" id="calc-expr">16-BIT TWO'S COMPLEMENT</div>
+        <div class="calc-main-val" id="calc-display">0</div>
+        <div class="calc-bases">
+          <div class="base-row"><span class="base-tag">HEX</span><span id="calc-hex">0x0000</span></div>
+          <div class="base-row"><span class="base-tag">DEC</span><span id="calc-dec">0 (S16: 0)</span></div>
+          <div class="base-row"><span class="base-tag">BIN</span><span id="calc-bin">0000 0000 0000 0000</span></div>
+          <div class="base-row"><span class="base-tag">OCT</span><span id="calc-oct">000000</span></div>
+        </div>
+      </div>
 
-    <div class="calc-keypad" id="calc-keypad">
-      <button class="ckey ckey-fn" data-calc="AC">AC</button>
-      <button class="ckey ckey-fn" data-calc="NOT">~NOT</button>
-      <button class="ckey ckey-fn" data-calc="SHL">&lt;&lt;1</button>
-      <button class="ckey ckey-fn" data-calc="SHR">&gt;&gt;1</button>
+      <div class="calc-bits-wrap">
+        <div class="bits-label">16-BIT REGISTER (點擊直接翻轉 0 / 1)</div>
+        <div id="calc-bits" class="calc-bits-grid"></div>
+      </div>
 
-      <button class="ckey ckey-op" data-calc="AND">AND</button>
-      <button class="ckey ckey-op" data-calc="OR">OR</button>
-      <button class="ckey ckey-op" data-calc="XOR">XOR</button>
-      <button class="ckey ckey-op" data-calc="/">÷</button>
+      <div class="calc-keypad" id="calc-keypad">
+        <button class="ckey ckey-fn" data-calc="AC">AC</button>
+        <button class="ckey ckey-fn" data-calc="NOT">~NOT</button>
+        <button class="ckey ckey-fn" data-calc="SHL">&lt;&lt;1</button>
+        <button class="ckey ckey-fn" data-calc="SHR">&gt;&gt;1</button>
 
-      <button class="ckey" data-calc="7">7</button>
-      <button class="ckey" data-calc="8">8</button>
-      <button class="ckey" data-calc="9">9</button>
-      <button class="ckey ckey-op" data-calc="*">×</button>
+        <button class="ckey ckey-op" data-calc="AND">AND</button>
+        <button class="ckey ckey-op" data-calc="OR">OR</button>
+        <button class="ckey ckey-op" data-calc="XOR">XOR</button>
+        <button class="ckey ckey-op" data-calc="/">÷</button>
 
-      <button class="ckey" data-calc="4">4</button>
-      <button class="ckey" data-calc="5">5</button>
-      <button class="ckey" data-calc="6">6</button>
-      <button class="ckey ckey-op" data-calc="-">−</button>
+        <button class="ckey" data-calc="7">7</button>
+        <button class="ckey" data-calc="8">8</button>
+        <button class="ckey" data-calc="9">9</button>
+        <button class="ckey ckey-op" data-calc="*">×</button>
 
-      <button class="ckey" data-calc="1">1</button>
-      <button class="ckey" data-calc="2">2</button>
-      <button class="ckey" data-calc="3">3</button>
-      <button class="ckey ckey-op" data-calc="+">+</button>
+        <button class="ckey" data-calc="4">4</button>
+        <button class="ckey" data-calc="5">5</button>
+        <button class="ckey" data-calc="6">6</button>
+        <button class="ckey ckey-op" data-calc="-">−</button>
 
-      <button class="ckey" data-calc="NEG">+/−</button>
-      <button class="ckey" data-calc="0">0</button>
-      <button class="ckey ckey-fn" data-calc="BS">⌫</button>
-      <button class="ckey ckey-eq" data-calc="=">=</button>
+        <button class="ckey" data-calc="1">1</button>
+        <button class="ckey" data-calc="2">2</button>
+        <button class="ckey" data-calc="3">3</button>
+        <button class="ckey ckey-op" data-calc="+">+</button>
+
+        <button class="ckey" data-calc="NEG">+/−</button>
+        <button class="ckey" data-calc="0">0</button>
+        <button class="ckey ckey-fn" data-calc="BS">⌫</button>
+        <button class="ckey ckey-eq" data-calc="=">=</button>
+      </div>
     </div>
   </aside>
 

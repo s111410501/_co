@@ -929,9 +929,69 @@
     document.getElementById('btn-calc-toggle').addEventListener('click', () => {
       playClick(700);
       drawer.classList.toggle('hidden');
-      renderCalc();
+      if (!drawer.classList.contains('hidden')) {
+        clampDrawerToViewport();
+        renderCalc();
+      }
     });
     document.getElementById('calc-close').addEventListener('click', () => drawer.classList.add('hidden'));
+
+    // Smooth Pointer Dragging for Calculator Header
+    const dragHandle = document.getElementById('calc-drag-handle');
+    let dragState = null;
+
+    function clampDrawerToViewport() {
+      if (drawer.classList.contains('hidden')) return;
+      if (!drawer.style.left && !drawer.style.top) return;
+      const rect = drawer.getBoundingClientRect();
+      const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+      const maxTop = Math.max(8, window.innerHeight - Math.min(rect.height, 140) - 8);
+      const nextLeft = Math.min(maxLeft, Math.max(8, rect.left));
+      const nextTop = Math.min(maxTop, Math.max(8, rect.top));
+      drawer.style.left = nextLeft + 'px';
+      drawer.style.top = nextTop + 'px';
+      drawer.style.maxHeight = `calc(100vh - ${Math.round(nextTop) + 12}px)`;
+    }
+
+    if (dragHandle) {
+      dragHandle.addEventListener('pointerdown', e => {
+        if (e.target.closest('#calc-close')) return;
+        const rect = drawer.getBoundingClientRect();
+        drawer.style.left = rect.left + 'px';
+        drawer.style.top = rect.top + 'px';
+        drawer.style.right = 'auto';
+        dragState = {
+          pointerId: e.pointerId,
+          offsetX: e.clientX - rect.left,
+          offsetY: e.clientY - rect.top,
+          width: rect.width,
+        };
+        drawer.classList.add('dragging');
+        dragHandle.setPointerCapture(e.pointerId);
+      });
+
+      dragHandle.addEventListener('pointermove', e => {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        const maxLeft = Math.max(8, window.innerWidth - dragState.width - 8);
+        const maxTop = Math.max(8, window.innerHeight - 120);
+        const left = Math.min(maxLeft, Math.max(8, e.clientX - dragState.offsetX));
+        const top = Math.min(maxTop, Math.max(8, e.clientY - dragState.offsetY));
+        drawer.style.left = left + 'px';
+        drawer.style.top = top + 'px';
+        drawer.style.maxHeight = `calc(100vh - ${Math.round(top) + 12}px)`;
+      });
+
+      const endDrag = e => {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        drawer.classList.remove('dragging');
+        try { dragHandle.releasePointerCapture(e.pointerId); } catch (_) {}
+        dragState = null;
+      };
+      dragHandle.addEventListener('pointerup', endDrag);
+      dragHandle.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', clampDrawerToViewport);
+    }
+
     renderCalc();
   }
 
